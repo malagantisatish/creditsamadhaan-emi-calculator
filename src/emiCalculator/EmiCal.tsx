@@ -70,7 +70,7 @@ const EmiCal = () => {
 
 
     return (
-        <div className='w-full md:w-[45%]'>
+        <div className='w-[80%] md:w-[45%]'>
             <form className='flex flex-col items-center gap-y-1' onSubmit={submitForm}>
                 <Input onChange={handleChange} suffix='₹' type='number' error={error?.loanAmount} id='loanAmount' name="loanAmount" value={formData.loanAmount} placeholder='Enter loan amount' labelName='Loan Amount (₹)' />
                 <Input onChange={handleChange} suffix='%' type='number' error={error?.interestRate} id='interestRate' name="interestRate" value={formData.interestRate} placeholder='Enter Annual Interest Rate' labelName='Annual Interest Rate (%)' />

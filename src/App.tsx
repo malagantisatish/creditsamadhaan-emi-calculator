@@ -1,4 +1,3 @@
-import './App.css'
 import EmiCal from './emiCalculator/EmiCal'
 
 function App() {
