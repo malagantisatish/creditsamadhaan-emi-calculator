@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+.animated-border {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #6366f1;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #6366f1 90deg,
+    #06b6d4 180deg,
+    transparent 270deg
+  );
+  animation: rotate-border 3s linear infinite;
+  z-index: -1;
+}
+
+.animated-border input {
+  position: relative;
+  z-index: 1;
+}
+
+.animated-border.error-border {
+  background: #ef4444;
+}
+
+.animated-border.error-border::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #ef4444 90deg,
+    #fca5a5 180deg,
+    transparent 270deg
+  );
+}
+
+@keyframes rotate-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* for hiding the increase and decrease arrow symbols for input fields */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
